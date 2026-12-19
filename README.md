@@ -7,7 +7,7 @@ Este módulo implementa el núcleo de validación y persistencia de registros de
 
 ## Estructura del Repositorio
 ```text
-cpc-v3-orquestador-ia/
+Actividad-2/
 ├── src/
 │   └── componente_ccp.py      # Código fuente (4 clases, patrones Strategy y Repository)
 ├── docs/
@@ -21,16 +21,3 @@ cpc-v3-orquestador-ia/
 │   ├── olores.md              # Revisión de code smells y refactorizaciones
 │   └── ia.md                  # Bitácora de uso responsable de IA y correcciones
 └── README.md                  # Guía de ejecución y estructura
-```
-
-## Requisitos y Ejecución
-* **Lenguaje:** Python 3.12+ (sin dependencias externas, solo librería estándar `abc`, `json`, `pathlib`, `typing`).
-* **Ejecución del ejemplo mínimo:**
-```bash
-python src/componente_ccp.py
-```
-
-## Flujo Git Aplicado
-1. Creación de rama propia: `git checkout -b feature/diseno-oo-componente-1`
-2. Commits atómicos y descriptivos (mínimo 5 commits documentando diseño, código, refactorización y documentación).
-3. Apertura de **Pull Request** hacia `main` para revisión e integración.

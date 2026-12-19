@@ -1,0 +1,50 @@
+@startuml
+title Diagrama de Clases - Primer Componente CCP v3 Bolivia
+skinparam classAttributeIconSize 0
+
+class ProductoCCP {
+  + codigo : str
+  + descripcion : str
+  + tipo_registro : str
+  + __init__(codigo: str, descripcion: str, tipo_registro: str)
+  + a_diccionario() : Dict[str, str]
+}
+
+interface EstrategiaValidacion <<Strategy>> {
+  + {abstract} es_valido(producto: ProductoCCP) : bool
+}
+
+class ValidacionCodigoBase {
+  + LONGITUD_CODIGO_CCP : int = 8
+  + es_valido(producto: ProductoCCP) : bool
+}
+
+interface RepositorioProductos <<Repository>> {
+  + {abstract} guardar(producto: ProductoCCP) : None
+  + {abstract} listar_todos() : List[ProductoCCP]
+}
+
+class RepositorioJsonCCP {
+  - _ruta : Path
+  + __init__(ruta_archivo: str)
+  + guardar(producto: ProductoCCP) : None
+  + listar_todos() : List[ProductoCCP]
+  - _asegurar_archivo() : None
+  - _leer_crudo() : List[Dict[str, str]]
+}
+
+class ProcesadorCatalogoCCP {
+  - _estrategia : EstrategiaValidacion
+  - _repositorio : RepositorioProductos
+  + __init__(estrategia: EstrategiaValidacion, repositorio: RepositorioProductos)
+  + cambiar_estrategia(nueva_estrategia: EstrategiaValidacion) : None
+  + registrar_producto(producto: ProductoCCP) : Optional[ProductoCCP]
+}
+
+EstrategiaValidacion <|.. ValidacionCodigoBase
+RepositorioProductos <|.. RepositorioJsonCCP
+ProcesadorCatalogoCCP --> EstrategiaValidacion : usa >
+ProcesadorCatalogoCCP --> RepositorioProductos : persiste en >
+ProcesadorCatalogoCCP ..> ProductoCCP : procesa >
+RepositorioJsonCCP ..> ProductoCCP : serializa >
+@enduml
