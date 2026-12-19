@@ -6,7 +6,7 @@ A continuación se documentan tres olores de código detectados con apoyo de IA 
 
 ### Olor 1: Números Mágicos y Nombres Crípticos (*Magic Numbers & Unclear Naming*)
 * **Identificación:** En la versión inicial, la validación verificaba `len(p.c) == 8` usando identificadores abreviados (`p`, `c`, `d`) y el número `8` incrustado sin contexto normativo.
-* **Commit:** `refactor: reemplazar magic numbers y abreviaturas por constantes y nombres claros` *(reemplazar con el hash real de tu commit, ej. `a1b2c3d`)*
+* **Commit:** `refactor: reemplazar magic numbers y abreviaturas por constantes y nombres claros` *(`356f070`)*
 
 **Antes:**
 ```python
@@ -32,7 +32,7 @@ class ValidacionCodigoBase(EstrategiaValidacion):
 
 ### Olor 2: Método Largo con Responsabilidades Mezcladas (*Long Method / Feature Envy*)
 * **Identificación:** El método `guardar` del repositorio hacía en un solo bloque la verificación de existencia del archivo, la lectura del JSON, la conversión manual de atributos del producto a diccionario y la escritura en disco.
-* **Commit:** `refactor: extraer serializacion en ProductoCCP y metodos privados en RepositorioJsonCCP` *(reemplazar con el hash real de tu commit)*
+* **Commit:** `refactor: extraer serializacion en ProductoCCP y metodos privados en RepositorioJsonCCP` *(`356f070`)*
 
 **Antes:**
 ```python
@@ -63,7 +63,7 @@ def guardar(self, producto: ProductoCCP) -> None:
 
 ### Olor 3: Manejo Silencioso de Errores (*Silent Failure / Return None on Error*)
 * **Identificación:** Cuando un producto no pasaba la validación, la primera versión simplemente retornaba `False` o `None` sin informar el motivo, haciendo imposible distinguir si el fallo fue por longitud de código o por descripción vacía.
-* **Commit:** `refactor: lanzar ValueError explicito al rechazar productos invalidos` *(reemplazar con el hash real de tu commit)*
+* **Commit:** `refactor: lanzar ValueError explicito al rechazar productos invalidos` *(356f070)*
 
 **Antes:**
 ```python
