@@ -6,7 +6,7 @@
 
 ## 2. Interacciones, Prompts y Correcciones Aplicadas
 
-### Interacción 1: Diseño de Diagramas UML (`docs/clases.puml` y `docs/secuencia.puml`)
+### Interacción 1: Diseno de Diagramas UML (`docs/clases.puml` y `docs/secuencia.puml`)
 * **Qué le pedí:** Generar código PlantUML para un diagrama de clases y un diagrama de secuencia de un componente de validación y persistencia JSON para la CCP v3 Bolivia aplicando los patrones *Strategy* y *Repository*, sin incluir datos sensibles.
 * **Qué corregí de su resultado:**
   1. La IA había incluido métodos de conexión a SQLite y Pandas en el diagrama inicial; los eliminé y ajusté `RepositorioJsonCCP` para reflejar únicamente almacenamiento ligero en JSON mediante librería estándar (`pathlib` y `json`).

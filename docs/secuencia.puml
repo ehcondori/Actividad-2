@@ -11,10 +11,10 @@ activate P
 
 P -> E : es_valido(producto)
 activate E
-E --> P : True
-deactivate E
 
 alt registro válido
+  E --> P : true
+  deactivate E
   P -> R : guardar(producto)
   activate R
   R -> Prod : a_diccionario()
@@ -25,7 +25,9 @@ alt registro válido
   deactivate R
   P --> U : producto
 else registro inválido
-  P --> U : lanza ValueError
+  E --> P : false
+  deactivate E
+  P --x U : ValueError
 end
 
 deactivate P
