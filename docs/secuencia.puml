@@ -1,0 +1,32 @@
+@startuml
+title Diagrama de Secuencia - Caso de Uso: Registrar Producto CCP v3
+actor Usuario as U
+participant "procesador:ProcesadorCatalogoCCP" as P
+participant "estrategia:ValidacionCodigoBase" as E
+participant "repositorio:RepositorioJsonCCP" as R
+participant "producto:ProductoCCP" as Prod
+
+U -> P : registrar_producto(producto)
+activate P
+
+P -> E : es_valido(producto)
+activate E
+E --> P : True
+deactivate E
+
+alt registro válido
+  P -> R : guardar(producto)
+  activate R
+  R -> Prod : a_diccionario()
+  activate Prod
+  Prod --> R : dict_datos
+  deactivate Prod
+  R --> P : None
+  deactivate R
+  P --> U : producto
+else registro inválido
+  P --> U : lanza ValueError
+end
+
+deactivate P
+@enduml
